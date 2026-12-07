@@ -491,6 +491,7 @@ enum special_options {
 	ConsistencyPolicy,
 	LogicalBlockSize,
 	PlatformFirmwareCompatibility,
+	PlatformFirmwareCompatibilityMD,
 };
 
 enum update_opt {
@@ -1555,6 +1556,7 @@ extern int get_mdp_major(void);
 extern int get_maj_min(char *dev, int *major, int *minor);
 extern bool is_bit_set(int *val, unsigned char index);
 extern int dev_open(char *dev, int flags);
+extern int open_dev_by_devid(dev_t devid, int flags);
 extern int open_dev(char *devnm);
 extern void reopen_mddev(int mdfd);
 extern int open_dev_flags(char *devnm, int flags);

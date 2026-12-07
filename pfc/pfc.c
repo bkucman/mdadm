@@ -70,3 +70,22 @@ pfc_verify_featureset(struct supertype *st, struct mddev_dev *devlist, enum pfc_
 		return MDADM_STATUS_ERROR;
 	}
 }
+
+mdadm_status_t pfc_md_verify(const char *volume_name, const char *pfc_option_str)
+{
+	enum pfc_option_e pfc_option = pfc_get_option_from_str(pfc_option_str);
+	mdadm_status_t status = MDADM_STATUS_SUCCESS;
+
+	switch (pfc_option) {
+	case PFC_VROC_GRAID:
+		status = pfc_vroc_graid_verify_md_device(volume_name);
+		break;
+	default:
+		pr_err_pfc("MD device verifier: unsupported option: %d\n", pfc_option);
+		return MDADM_STATUS_ERROR;
+	}
+
+	if (status != MDADM_STATUS_SUCCESS)
+		pr_err_pfc("MD device verification failed: %s\n", volume_name);
+	return status;
+}
